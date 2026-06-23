@@ -1,16 +1,19 @@
 from pathlib import Path #module for reading and writing txt files
 import numpy as np #module for array
+import shutil #module for copying file to file
+import os #module needed to delete buffer
     
 def expenses():   
-    path = Path("expense.txt") #defines file path
-    if path.exists():       #checks if file exists
+    path_main = Path("expense.txt") #defines file path of main file
+    path_buffer = Path("buffer.txt") #defines file path of buffer file (needed for delete function)
+    if path_main.exists():       #checks if file exists
         pass
     else:
         print("File not found")
     
     
     def read():       
-        lines = path.read_text().splitlines()  #generates list with all lines as items
+        lines = path_main.read_text().splitlines()  #generates list with all lines as items
         ar = np.array(lines) #converts list to array  
         index = 0
         for line in lines:
@@ -21,6 +24,22 @@ def expenses():
                 print("[",index,"]", line)
             index = index+1
             
+    def delete():
+        lines = path_main.read_text().splitlines()  #generates list with all lines as items
+        ar = np.array(lines) #converts list to array  
+        nbr_ln = int(input("which line to you want to delete?: "))
+        index = 0
+        for line in lines:
+            if index == nbr_ln:
+                pass
+            else:
+                with path_buffer.open("a") as b:
+                    print(line, file=b)
+            index = index + 1
+        shutil.copy(path_buffer,path_main)
+        os.remove(path_buffer)
+        
+            
             
     def write():
         date = input("Please enter the Date of the expense in the format dd.mm.yy: ")
@@ -29,7 +48,7 @@ def expenses():
         
         text_input = date + " | " + expense + type
         
-        with path.open("a") as f:
+        with path_main.open("a") as f:
             print(text_input, file=f)
              
      
@@ -42,6 +61,8 @@ def expenses():
             read()
         elif user_input in ("exit", "e"):
             running = 1
+        elif user_input in ("delete", "d"):
+            delete()
         else:
             print("I am sorry but I couldn't understand you")
             

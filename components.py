@@ -4,13 +4,16 @@ import shutil #module for copying file to file
 import os #module needed to delete buffer
     
     
-header = "[id] Task"
+header = "[id] Task" #defines the heather of each file
 
     
 path_main = Path("expense.txt") #defines file path of main file
 path_buffer = Path("buffer.txt") #defines file path of buffer file (needed for delete function)
 path_archive = Path("archive.txt") #defines file path of archive file
 path_help = Path("help.txt") #defines file path of help file
+
+
+
 def help():
     lines = path_help.read_text().splitlines()
     for line in lines:

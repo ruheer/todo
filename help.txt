@@ -1,0 +1,9 @@
+help            or  h: shows help
+create          or  c: creates a new item
+show            or  s: shows all items
+remove          or  r: deletes an item
+done            or  d: deletes an item and moves it into an archive
+clear_archive   or  ca: deletes the archive file
+show_archive    or  sa: shows all items in the archive file
+remove_archive  or  ra: deletes item in the archive
+exit            or  e: exits the programm

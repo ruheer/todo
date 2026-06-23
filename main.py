@@ -1,13 +1,26 @@
 from components import * #all funktions are in here
 
-
-running = 1
-
-
-while running == 1:
-    user_input = input("What do you want to do? ")
-    print(user_input)
-    if user_input == "exit":
-        running = 0
-    elif user_input == "expenses":
-        expenses()
+running = 0
+print("for help, type help")
+while running == 0:
+    user_input = input("What do you want to do?: ").strip().lower() #.stript() removes all whitespaces and .lower turns everything into lowercaseletters.
+    if user_input in ("create", "c"): #if you write it like this, it checks if this is exactly like this in the input and not  just part of the input
+        write()
+    elif user_input in ("show", "s"):
+        read()
+    elif user_input in ("remove", "r"):
+        delete()
+    elif user_input in ("done", "d"):
+        archive()
+    elif user_input in ("show_archive", "sa"):
+        read_archive()
+    elif user_input in ("clear_archive", "ca"):
+        clear_archive()
+    elif user_input in ("remove_archive", "ra"):
+        remove_archive()
+    elif user_input in ("help", "h"):
+        help()
+    elif user_input in ("exit", "e"):
+        running = 1
+    else:
+        print("I am sorry but I couldn't understand you")

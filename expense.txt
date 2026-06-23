@@ -1,5 +1,4 @@
-Date | Amount
+[index] Date | Amount
 3 | 33
 1 | 11
-1 | 11
-34 | 3434
+9 | 99

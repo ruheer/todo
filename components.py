@@ -7,18 +7,27 @@ import os #module needed to delete buffer
 header = "[id] Task" #defines the heather of each file
 
     
-path_main = Path("expense.txt") #defines file path of main file
+path_main = Path("task.txt") #defines file path of main file
 path_buffer = Path("buffer.txt") #defines file path of buffer file (needed for delete function)
 path_archive = Path("archive.txt") #defines file path of archive file
 path_help = Path("help.txt") #defines file path of help file
 
 
 
+def start(dpath): #function to create the file with header
+    if dpath.exists():
+        pass
+    else:
+        with dpath.open("w") as f:
+            print(header, file=f)
+
+
 def help():
     lines = path_help.read_text().splitlines()
     for line in lines:
         print(line)
-def read():       
+def read():      
+    start(path_main) 
     lines = path_main.read_text().splitlines()  #generates list with all lines as items
     ar = np.array(lines) #converts list to array  
     index = 0
@@ -30,6 +39,7 @@ def read():
             print("[",index,"]", line)
         index = index+1
 def read_archive():
+    start(path_archive)
     lines = path_archive.read_text().splitlines()  #generates list with all lines as items
     ar = np.array(lines) #converts list to array  
     index = 0
@@ -59,16 +69,14 @@ def delete():
             
             
 def write():
-    date = input("Please enter the Date of the expense in the format dd.mm.yy: ")
-    expense = input("Please enter the amount here: ")
-    type = input("Please input the sign of the currency: ")
-      
-    text_input = date + " | " + expense + type
+    start(path_main) 
+    task = input("What is the Task you want to add?: ")
         
     with path_main.open("a") as f:
-        print(text_input, file=f)
+        print(task, file=f)
             
 def archive(): #function to archive things instead of deleting them (dk when this should be usefull but I like it)
+    start(path_archive)
     lines = path_main.read_text().splitlines()  #generates list with all lines as items
     ar = np.array(lines) #converts list to array  
     nbr_ln = int(input("which line to you want to delete?: "))

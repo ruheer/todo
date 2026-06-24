@@ -51,8 +51,8 @@ def read_archive():
             print("[",index,"]", line)
         index = index+1
             
-def delete():
-    lines = path_main.read_text().splitlines()  #generates list with all lines as items
+def delete(r_path):
+    lines = r_path.read_text().splitlines()  #generates list with all lines as items
     ar = np.array(lines) #converts list to array  
     nbr_ln = int(input("which line to you want to delete?: "))
     index = 0
@@ -63,7 +63,7 @@ def delete():
             with path_buffer.open("a") as b:
                 print(line, file=b)
         index = index + 1
-    shutil.copy(path_buffer,path_main)
+    shutil.copy(path_buffer,r_path)
     os.remove(path_buffer)
         
             
@@ -109,7 +109,7 @@ def remove_archive():
             with path_buffer.open("a") as b:
                 print(line, file=b)
         index = index + 1
-    shutil.copy(path_buffer,path_main)
+    shutil.copy(path_buffer,path_archive)
     os.remove(path_buffer)
         
              

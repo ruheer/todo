@@ -9,7 +9,7 @@ while running == 0:
     elif user_input in ("show", "s"):
         read()
     elif user_input in ("remove", "r"):
-        delete()
+        delete(path_main)
     elif user_input in ("done", "d"):
         archive()
     elif user_input in ("show_archive", "sa"):
@@ -17,7 +17,7 @@ while running == 0:
     elif user_input in ("clear_archive", "ca"):
         clear_archive()
     elif user_input in ("remove_archive", "ra"):
-        remove_archive()
+        delete(path_archive)
     elif user_input in ("help", "h"):
         help()
     elif user_input in ("exit", "e"):

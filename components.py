@@ -26,25 +26,14 @@ def help():
     lines = path_help.read_text().splitlines()
     for line in lines:
         print(line)
-def read():      
-    start(path_main) 
-    lines = path_main.read_text().splitlines()  #generates list with all lines as items
+
+def read(path):      
+    start(path) 
+    lines = path.read_text().splitlines()  #generates list with all lines as items
     ar = np.array(lines) #converts list to array  
     index = 0
     for line in lines:
             
-        if index == 0:
-            print(line)
-        else:
-            print("[",index,"]", line)
-        index = index+1
-def read_archive():
-    start(path_archive)
-    lines = path_archive.read_text().splitlines()  #generates list with all lines as items
-    ar = np.array(lines) #converts list to array  
-    index = 0
-    for line in lines:
-         
         if index == 0:
             print(line)
         else:
@@ -97,20 +86,6 @@ def clear_archive():
     with path_archive.open("w") as f:
         print(header, file=f)
         
-def remove_archive():
-    lines = path_archive.read_text().splitlines()  #generates list with all lines as items
-    ar = np.array(lines) #converts list to array  
-    nbr_ln = int(input("which line to you want to delete?: "))
-    index = 0
-    for line in lines:
-        if index == nbr_ln:
-            pass
-        else:
-            with path_buffer.open("a") as b:
-                print(line, file=b)
-        index = index + 1
-    shutil.copy(path_buffer,path_archive)
-    os.remove(path_buffer)
         
              
      

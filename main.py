@@ -7,13 +7,13 @@ while running == 0:
     if user_input in ("create", "c"): #if you write it like this, it checks if this is exactly like this in the input and not  just part of the input
         write()
     elif user_input in ("show", "s"):
-        read()
+        read(path_main)
     elif user_input in ("remove", "r"):
         delete(path_main)
     elif user_input in ("done", "d"):
         archive()
     elif user_input in ("show_archive", "sa"):
-        read_archive()
+        read(path_archive)
     elif user_input in ("clear_archive", "ca"):
         clear_archive()
     elif user_input in ("remove_archive", "ra"):

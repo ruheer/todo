@@ -40,10 +40,10 @@ def read(path):
             print("[",index,"]", line)
         index = index+1
             
-def delete(r_path):
+def delete(r_path, input):
     lines = r_path.read_text().splitlines()  #generates list with all lines as items
     ar = np.array(lines) #converts list to array  
-    nbr_ln = int(input("which line to you want to delete?: "))
+    nbr_ln = int(input("which Task to you want to remove?: "))
     index = 0
     for line in lines:
         if index == nbr_ln:
@@ -68,7 +68,7 @@ def archive(): #function to archive things instead of deleting them (dk when thi
     start(path_archive)
     lines = path_main.read_text().splitlines()  #generates list with all lines as items
     ar = np.array(lines) #converts list to array  
-    nbr_ln = int(input("which line to you want to delete?: "))
+    nbr_ln = int(input("Which Task did you finish?: "))
     index = 0
     for line in lines:
         if index == nbr_ln:
@@ -82,12 +82,6 @@ def archive(): #function to archive things instead of deleting them (dk when thi
     shutil.copy(path_buffer,path_main)
     os.remove(path_buffer)
     
-def clear_archive():
+def clear_archive(): #clears the archive file
     with path_archive.open("w") as f:
         print(header, file=f)
-        
-        
-             
-     
-
-            

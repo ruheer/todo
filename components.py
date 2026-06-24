@@ -89,6 +89,21 @@ def clear_archive():
     with path_archive.open("w") as f:
         print(header, file=f)
         
+def remove_archive():
+    lines = path_archive.read_text().splitlines()  #generates list with all lines as items
+    ar = np.array(lines) #converts list to array  
+    nbr_ln = int(input("which line to you want to delete?: "))
+    index = 0
+    for line in lines:
+        if index == nbr_ln:
+            pass
+        else:
+            with path_buffer.open("a") as b:
+                print(line, file=b)
+        index = index + 1
+    shutil.copy(path_buffer,path_main)
+    os.remove(path_buffer)
+        
              
      
 

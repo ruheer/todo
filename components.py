@@ -27,6 +27,14 @@ def help():
     for line in lines:
         print(line)
 
+def count():
+    start(path_main)
+    lines = path_main.read_text().splitlines()
+    index = -1
+    for line in lines:
+        index =index + 1
+    return index
+
 def read(path):      
     start(path) 
     lines = path.read_text().splitlines()  #generates list with all lines as items

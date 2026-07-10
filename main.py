@@ -3,6 +3,8 @@ from components import * #all funktions are in here
 running = 0
 print("for help, type help")
 while running == 0:
+    amount = count()
+    print("you have ",amount," tasks left")
     user_input = input("What do you want to do?: ").strip().lower() #.stript() removes all whitespaces and .lower turns everything into lowercaseletters.
     if user_input in ("create", "c"): #if you write it like this, it checks if this is exactly like this in the input and not  just part of the input
         write()

@@ -24,5 +24,7 @@ while running == 0:
         help()
     elif user_input in ("exit", "e"):
         running = 1
+    elif user_input in ("lists"):
+        lists()
     else:
         print("I am sorry but I couldn't understand you")

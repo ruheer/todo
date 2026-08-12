@@ -11,7 +11,7 @@ path_main = Path("task.txt") #defines file path of main file
 path_buffer = Path("buffer.txt") #defines file path of buffer file (needed for delete function)
 path_archive = Path("archive.txt") #defines file path of archive file
 path_help = Path("help.txt") #defines file path of help file
-
+path_lists = Path("lists.txt") #defines file path to list name storage
 
 
 def start(dpath): #function to create the file with header
@@ -93,3 +93,13 @@ def archive(): #function to archive things instead of deleting them (dk when thi
 def clear_archive(): #clears the archive file
     with path_archive.open("w") as f:
         print(header, file=f)
+
+def lists():
+    start(path_lists)
+    todo = input("What do you want to do) ")
+    if "create" in todo:
+        name = input("What name does the lists should have? ")
+        with path_lists.open("a") as f:
+            print(name, file=f)
+    else:
+        pass
